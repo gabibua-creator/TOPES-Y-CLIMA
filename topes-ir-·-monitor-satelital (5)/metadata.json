@@ -1,0 +1,6 @@
+{
+  "name": "Topes IR · Monitor Satelital",
+  "description": "Visor móvil de topes nubosos infrarrojos GOES-East, radar meteorológico RainViewer y pronóstico de 7 días con perfil vertical de nubosidad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
