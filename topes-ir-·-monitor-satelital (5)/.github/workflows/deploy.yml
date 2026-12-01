@@ -1,0 +1,31 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compilar
+        working-directory: topes-ir---monitor-satelital (5)
+        run: |
+          npm ci || npm install
+          npm run build
+      - name: Subir archivos
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: topes-ir---monitor-satelital (5)/dist
+      - name: Publicar
+        uses: actions/deploy-pages@v4
